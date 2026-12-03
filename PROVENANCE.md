@@ -1,6 +1,10 @@
 # Provenance of every notebook cell
 Each code cell starts with a `# [from <notebook>, cell N]` line. Cells are copied verbatim, except for the replacements listed here.
 
+**Hand edits after the extraction.** Notebooks 03 and 04 have been edited by hand (see "Later changes" under each
+notebook): `tools/build_notebooks.py` + `tools/spec.json` no longer regenerate them as they are now (running the
+builder would undo these changes).
+
 ## 02_labelled_set_and_model.ipynb
 - `GradientBoosting/GradientBoostingBL_Cluster.ipynb` cell 0 (source md5 3954efaa) — imports
     - `from swapp.catalogues import catalogue_to_edges_df` → `from blxline.catalogues import catalogue_to_edges_df` (×2)
@@ -45,6 +49,10 @@ satellites = ['C1']` → `satellites = ['MMS1','THA','THB','THC','THD','THE','C1
 - `GradientBoosting/CommonPred.ipynb` cell 50 (source md5 1447bd23) — OMNI (Safrankova propagation)
     - `f'/DATA/ghisalberti/Datasets/BL_MMS1_THEMIS_Cluster` → `f'{OUT}/BL_MMS1_THEMIS_Cluster` (×1)
 
+Later changes (by hand):
+- cell `[from GradientBoosting/CommonPred.ipynb, cell 2]`: function `get_common_features` moved verbatim to
+  `blxline/dataframes.py`; the cell now only imports it (`from blxline.dataframes import get_common_features`).
+
 ## 04_map_dataset.ipynb
 - `ReorderingTemporalData/DepthComputation.ipynb` cell 0 (source md5 0ebc7a4b) — imports
     - `from UTime.GradientBoosting import choose_best_features` → `from blxline.model import choose_best_features` (×1)
@@ -55,3 +63,10 @@ satellites = ['C1']` → `satellites = ['MMS1','THA','THB','THC','THD','THE','C1
     - `f'/DATA/ghisalberti/Datasets/BL_MMS1_THEMIS_Cluster_for_depth_without_cusps_withoutNp<3_al` → `f'{OUT}/BL_MMS1_THEMIS_Cluster_without_cusps_withoutNp<3_all_sat_1min_2025-05-06.pkl'` (×1)
 - `ReorderingTemporalData/DepthComputation.ipynb` cell 35 (source md5 7a0f9ba5) — save the final map dataset
     - `'/home/ghisalberti/BL_data_for_maps_without_cusps_withoutNp<3_all_sat_1min_2025-05-06.pkl'` → `f'{OUT}/BL_data_for_maps_without_cusps_withoutNp<3_all_sat_1min_2025-05-06.pkl'` (×1)
+
+Later changes (by hand):
+- cell `[from ReorderingTemporalData/DepthComputation.ipynb, cell 11]`: functions `get_features_and_weights`,
+  `compute_depth`, `uniformize_locally` moved verbatim to the new module `blxline/depth.py`; the cell keeps its comment
+  and commented-out string and now imports them (`from blxline.depth import ...`).
+- cell `[from ReorderingTemporalData/DepthComputation.ipynb, cell 14]`: function `diagnostic` moved verbatim to
+  `blxline/depth.py`; the cell keeps `from matplotlib.colors import LogNorm` and now imports it.

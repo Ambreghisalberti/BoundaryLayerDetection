@@ -24,3 +24,10 @@ def get_consecutive_interval(times, dt=np.timedelta64(5, 's')):
     return starts, stops
 
 
+# Moved verbatim from notebooks/03_predictions_and_BL_dataset.ipynb (GradientBoosting/CommonPred.ipynb, cell 2)
+def get_common_features(features1,features2):
+    common_features = []
+    for col in features1:
+        if col in features2:
+            common_features += [col]
+    return common_features

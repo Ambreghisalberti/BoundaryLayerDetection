@@ -9,7 +9,9 @@ Both repos come from [Xlines_BL_maps](https://github.com/Ambreghisalberti/Xlines
 
 This is a **first, verbatim extraction** of the code that produced the final results: the notebook cells are copied
 unchanged from the original notebooks (see `PROVENANCE.md` for the origin of every cell and every change), and the
-functions come from the `swapp` and `UTime` packages (only the functions that are used). No cleaning has been done yet.
+functions come from the `swapp` and `UTime` packages (only the functions that are used). No cleaning has been done yet,
+except that the functions defined in notebook cells were moved verbatim into `blxline/` (`blxline/depth.py`:
+`compute_depth`, `uniformize_locally`, `diagnostic`, `get_features_and_weights`; `blxline/dataframes.py`: `get_common_features`).
 
 ## Pipeline
 
